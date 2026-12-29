@@ -6,40 +6,41 @@ on:
   workflow_dispatch:
 
 
+
 jobs:
   codeql_analysis:
     runs-on: ubuntu-latest
+
     permissions:
       security-events: write
       actions: read
       contents: read
+
     steps:
-      #Checkout code
-      - name: code checkout
+      # Checkout code
+      - name: Code checkout
         uses: actions/checkout@v4
 
-
-      #Setup java
+      # Setup Java
       - name: Java setup
         uses: actions/setup-java@v5
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '25'
-          cache: 'maven'
+          cache: maven
 
-      #Build
-      - name: Application build
-        run: mvn clean package -DskipTests
-
-
-      #Codeql-analysis-initiation
-      - name: Codeql-initiate
+      # Initialize CodeQL BEFORE building
+      - name: CodeQL initiate
         uses: github/codeql-action/init@v4
         with:
           languages: java-kotlin
           build-mode: manual
 
+      # Build AFTER CodeQL initialization
+      - name: Application build
+        run: mvn --batch-mode --no-transfer-progress clean compile -DskipTests
 
-      #Codel-analysis
-      - name: codeql-analysis
+      # Analyze
+      - name: CodeQL analysis
         uses: github/codeql-action/analyze@v4
+
