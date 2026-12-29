@@ -43,4 +43,3 @@ jobs:
       # Analyze
       - name: CodeQL analysis
         uses: github/codeql-action/analyze@v4
-
