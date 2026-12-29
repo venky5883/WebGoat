@@ -10,6 +10,10 @@ on:
 jobs:
   codeql_analysis:
     runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
     steps:
       #Checkout code
       - name: code checkout
