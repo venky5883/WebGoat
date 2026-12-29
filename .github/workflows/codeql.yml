@@ -1,10 +1,49 @@
-name: Codeql_analysis
+name: Codeql analysis
 
-on: 
+on:
   push:
-    branches:  [  main  ]
-  pull_request:
     branches: [  main  ]
+
+  workflow_dispatch: 
+
+
+jobs:
+  codeql_analysis:
+    runs-on: ubuntu-latest
+    steps:
+      #Checkout code
+      - name: code checkout
+        uses: actions/checkout@v4
+
+
+      #Setup java
+      - name: Java setup
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      #Build
+      - name: Application build
+        run: mvn clean package -DskipTests
+
+
+      #Codeql-analysis-initiation
+      - name: Codeql-initiate
+        uses: github/codeql-action/init@v4
+
+      #Codel-analysis
+      - name: codeql-analysis
+        uses: github/codeql-action/analyze@v4
+
+      #Upload sarif
+      - name: Upload SARIF
+        uses: github/codeql-action/upload-sarif@v4
+        
+        
+  
+
 
 
 
