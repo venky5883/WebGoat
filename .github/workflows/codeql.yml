@@ -32,6 +32,10 @@ jobs:
       #Codeql-analysis-initiation
       - name: Codeql-initiate
         uses: github/codeql-action/init@v4
+        with:
+          languages: java-kotlin
+          build-mode: manual
+
 
       #Codel-analysis
       - name: codeql-analysis
