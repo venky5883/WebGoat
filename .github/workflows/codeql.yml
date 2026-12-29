@@ -43,10 +43,3 @@ jobs:
       #Codel-analysis
       - name: codeql-analysis
         uses: github/codeql-action/analyze@v4
-        
-  
-
-
-
-
-    
